@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="56dp">
+
+    <TextView style="@style/AppTitle" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Budget split" />
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="vertical"
+        android:background="@drawable/bg_card"
+        android:paddingHorizontal="14dp" android:paddingVertical="6dp"
+        android:showDividers="middle"
+        android:divider="@drawable/divider">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingVertical="12dp">
+            <TextView style="@style/RowLabel" android:text="Accommodation" />
+            <TextView android:id="@+id/tvAccommodation" style="@style/RowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingVertical="12dp">
+            <TextView style="@style/RowLabel" android:text="Food" />
+            <TextView android:id="@+id/tvFood" style="@style/RowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingVertical="12dp">
+            <TextView style="@style/RowLabel" android:text="Transport" />
+            <TextView android:id="@+id/tvTransport" style="@style/RowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingVertical="12dp">
+            <TextView style="@style/RowLabel" android:text="Activities" />
+            <TextView android:id="@+id/tvActivities" style="@style/RowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingVertical="12dp">
+            <TextView style="@style/RowLabel" android:text="Other" />
+            <TextView android:id="@+id/tvOther" style="@style/RowValue" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:paddingHorizontal="14dp">
+        <TextView style="@style/RowLabel" android:text="Total"
+            android:textColor="@color/gray" android:textSize="12sp" />
+        <TextView android:id="@+id/tvTotal" style="@style/RowValue" />
+    </LinearLayout>
+
+    <Button android:id="@+id/btnSavePlan" style="@style/PrimaryButton"
+        android:layout_marginTop="12dp" android:text="Save plan" />
+</LinearLayout>
