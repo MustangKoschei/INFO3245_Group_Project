@@ -1,5 +1,6 @@
 package com.example.info3245groupproject
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -32,6 +33,7 @@ class NewExpenseActivity : ComponentActivity() {
     )
 
     private var category = FOOD
+    private var currency = FOREIGN_CURRENCY
     private var conversion: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,7 +45,9 @@ class NewExpenseActivity : ComponentActivity() {
         val note = findViewById<EditText>(R.id.etNote)
         val save = findViewById<Button>(R.id.btnSaveExpense)
 
-        findViewById<TextView>(R.id.tvCurrency).text = FOREIGN_CURRENCY
+        currency = savedInstanceState?.getString(STATE_CURRENCY) ?: FOREIGN_CURRENCY
+        showCurrency()
+        findViewById<TextView>(R.id.tvCurrency).setOnClickListener { chooseCurrency(amount) }
         chips.forEach { (chipCategory, viewId) ->
             findViewById<TextView>(viewId).setOnClickListener { select(chipCategory) }
         }
@@ -54,8 +58,8 @@ class NewExpenseActivity : ComponentActivity() {
 
         save.setOnClickListener {
             launchWithErrors(save) {
-                val foreignCents = Money.parseToCents(amount.text.toString(), FOREIGN_CURRENCY)
-                val homeCents = container.currencyService.convert(foreignCents, FOREIGN_CURRENCY, HOME_CURRENCY)
+                val foreignCents = Money.parseToCents(amount.text.toString(), currency)
+                val homeCents = container.currencyService.convert(foreignCents, currency, HOME_CURRENCY)
                 container.planService.addExpense(planId, category, homeCents.convertedCents, note.text.toString())
                 Toast.makeText(this@NewExpenseActivity, "Expense saved.", Toast.LENGTH_SHORT).show()
                 finish()
@@ -66,6 +70,22 @@ class NewExpenseActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(STATE_CATEGORY, category.name)
+        outState.putString(STATE_CURRENCY, currency)
+    }
+
+    private fun showCurrency() {
+        findViewById<TextView>(R.id.tvCurrency).text = "$currency ▾"
+    }
+
+    private fun chooseCurrency(amount: EditText) {
+        AlertDialog.Builder(this)
+            .setTitle("Currency")
+            .setItems(EXPENSE_CURRENCIES.toTypedArray()) { _, index ->
+                currency = EXPENSE_CURRENCIES[index]
+                showCurrency()
+                showConversion(amount.text.toString())
+            }
+            .show()
     }
 
     private fun select(chosen: ExpenseCategory) {
@@ -84,8 +104,8 @@ class NewExpenseActivity : ComponentActivity() {
         }
         conversion = lifecycleScope.launch {
             label.text = try {
-                val foreignCents = Money.parseToCents(text, FOREIGN_CURRENCY)
-                val result = container.currencyService.convert(foreignCents, FOREIGN_CURRENCY, HOME_CURRENCY)
+                val foreignCents = Money.parseToCents(text, currency)
+                val result = container.currencyService.convert(foreignCents, currency, HOME_CURRENCY)
                 "≈ ${money(result.convertedCents)}" + if (result.isStale) "  (old rates)" else ""
             } catch (e: ValidationException) {
                 "" // still typing, e.g. "12."

@@ -17,14 +17,15 @@
         android:background="@drawable/bg_card">
         <EditText android:id="@+id/etAmount"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:background="@null" android:padding="16dp"
+            android:background="@null" android:paddingVertical="16dp"
+            android:paddingStart="16dp" android:paddingEnd="90dp"
             android:textSize="20sp" android:textStyle="bold"
             android:textColor="@color/navy" android:inputType="numberDecimal" />
         <TextView android:id="@+id/tvCurrency"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="top|end" android:layout_margin="14dp"
-            android:textSize="12sp" android:textStyle="bold"
-            android:textColor="@color/gray" />
+            android:layout_gravity="center_vertical|end" android:padding="16dp"
+            android:textSize="14sp" android:textStyle="bold"
+            android:textColor="@color/teal" />
     </FrameLayout>
 
     <TextView android:id="@+id/tvConversion"
