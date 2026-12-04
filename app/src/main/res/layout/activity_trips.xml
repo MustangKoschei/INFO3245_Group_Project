@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="56dp"
+    android:paddingBottom="24dp">
+
+    <TextView style="@style/AppTitle" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="My trips" />
+
+    <TextView android:id="@+id/tvEmpty"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:visibility="gone"
+        android:text="No trips yet. Tap New trip to plan one."
+        android:textSize="13sp" android:textColor="@color/gray" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:layout_marginTop="16dp">
+        <LinearLayout android:id="@+id/tripList"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <Button android:id="@+id/btnNewTrip" style="@style/PrimaryButton"
+        android:layout_marginTop="12dp" android:text="New trip" />
+
+    <Button android:id="@+id/btnConvert" style="@style/SecondaryButton"
+        android:text="Convert" />
+
+    <Button android:id="@+id/btnLogout" style="@style/SecondaryButton"
+        android:text="Log out" />
+</LinearLayout>

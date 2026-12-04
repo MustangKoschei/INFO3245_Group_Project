@@ -14,19 +14,19 @@
         android:layout_height="wrap_content" android:text="Destination" />
     <EditText android:id="@+id/etDestination" style="@style/FieldInput"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="" android:focusable="false" />
+        android:hint="Where are you going?" android:inputType="text" />
 
     <TextView style="@style/FieldLabel" android:layout_width="wrap_content"
         android:layout_height="wrap_content" android:text="Dates" />
     <EditText android:id="@+id/etDates" style="@style/FieldInput"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="" android:focusable="false" />
+        android:hint="Tap to pick your dates" android:focusable="false" />
 
     <TextView style="@style/FieldLabel" android:layout_width="wrap_content"
         android:layout_height="wrap_content" android:text="Total budget" />
     <EditText android:id="@+id/etBudget" style="@style/FieldInput"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="" android:inputType="text" />
+        android:hint="e.g. 3000.00" android:inputType="numberDecimal" />
 
     <Button android:id="@+id/btnNext" style="@style/PrimaryButton"
         android:layout_marginTop="40dp" android:text="Next" />

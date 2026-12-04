@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="56dp">
+
+    <TextView style="@style/AppTitle" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Travel Budget Planner" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" android:text="Log in, or create an account in a few seconds."
+        android:textSize="12sp" android:textColor="@color/gray" />
+
+    <TextView style="@style/FieldLabel" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Username" />
+    <EditText android:id="@+id/etUsername" style="@style/FieldInput"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="text" />
+
+    <TextView style="@style/FieldLabel" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Password" />
+    <EditText android:id="@+id/etPassword" style="@style/FieldInput"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="textPassword" />
+
+    <Button android:id="@+id/btnLogin" style="@style/PrimaryButton"
+        android:layout_marginTop="32dp" android:text="Log in" />
+
+    <Button android:id="@+id/btnRegister" style="@style/SecondaryButton"
+        android:text="Create account" />
+</LinearLayout>

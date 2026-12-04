@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <style name="AppTitle">
         <item name="android:textSize">24sp</item>
         <item name="android:textStyle">bold</item>
@@ -34,6 +35,24 @@
         <item name="android:layout_marginTop">20dp</item>
     </style>
 
+    <style name="SecondaryButton" parent="PrimaryButton">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:textColor">@color/teal</item>
+        <item name="android:layout_marginTop">12dp</item>
+    </style>
+
+    <style name="Chip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">8dp</item>
+    </style>
+
     <style name="RowLabel">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_weight">1</item>
@@ -50,7 +69,10 @@
         <item name="android:textColor">@color/navy</item>
     </style>
 
+    <!-- Fixed: Added required layout dimensions -->
     <style name="PillGreen">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:background">@drawable/bg_pill_green</item>
         <item name="android:textColor">@color/green_text</item>
         <item name="android:textSize">11sp</item>
@@ -63,4 +85,5 @@
         <item name="android:background">@drawable/bg_pill_red</item>
         <item name="android:textColor">@color/red_text</item>
     </style>
+
 </resources>

@@ -57,6 +57,20 @@
         <TextView android:id="@+id/tvTotal" style="@style/RowValue" />
     </LinearLayout>
 
+    <TextView android:id="@+id/tvTip"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:paddingHorizontal="14dp"
+        android:textSize="12sp" android:textColor="@color/gray" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:paddingHorizontal="14dp"
+        android:text="Your trip is not saved yet. Tap Save Plan below to add it to My Trips."
+        android:textSize="12sp"
+        android:textColor="@color/gray" />
+
     <Button android:id="@+id/btnSavePlan" style="@style/PrimaryButton"
         android:layout_marginTop="12dp" android:text="Save plan" />
 </LinearLayout>

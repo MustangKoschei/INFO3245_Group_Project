@@ -19,7 +19,7 @@
         android:orientation="vertical" android:background="@drawable/bg_card"
         android:paddingHorizontal="16dp" android:paddingVertical="12dp">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textSize="11sp" android:textColor="@color/gray" />
+            android:text="You have" android:textSize="11sp" android:textColor="@color/gray" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:gravity="center_vertical">
             <EditText android:id="@+id/etEuros"
@@ -27,9 +27,10 @@
                 android:layout_height="wrap_content"
                 android:background="@null" android:paddingVertical="4dp"
                 android:textSize="28sp" android:textStyle="bold"
+                android:hint="0.00"
                 android:textColor="@color/navy" android:inputType="numberDecimal" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="13sp" android:textStyle="bold"
+                android:text="EUR" android:textSize="13sp" android:textStyle="bold"
                 android:textColor="@color/navy" />
         </LinearLayout>
     </LinearLayout>
@@ -40,7 +41,7 @@
         android:orientation="vertical" android:background="@drawable/bg_card_teal"
         android:paddingHorizontal="16dp" android:paddingVertical="12dp">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textSize="11sp" android:textColor="@color/teal" />
+            android:text="You get" android:textSize="11sp" android:textColor="@color/teal" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:gravity="center_vertical">
             <TextView android:id="@+id/tvCad"
@@ -49,7 +50,7 @@
                 android:textSize="28sp" android:textStyle="bold"
                 android:textColor="@color/navy" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="13sp" android:textStyle="bold"
+                android:text="CAD" android:textSize="13sp" android:textStyle="bold"
                 android:textColor="@color/navy" />
         </LinearLayout>
     </LinearLayout>
@@ -58,4 +59,10 @@
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="12dp" android:gravity="center"
         android:textSize="11sp" android:textColor="@color/gray" />
+
+    <TextView android:id="@+id/tvAttribution"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:gravity="center"
+        android:text="Rates By Exchange Rate API"
+        android:textSize="11sp" android:textColor="@color/teal" />
 </LinearLayout>

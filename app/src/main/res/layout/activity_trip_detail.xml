@@ -1,75 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@color/bg"
-    android:paddingHorizontal="24dp"
-    android:paddingTop="56dp">
-
-    <TextView android:id="@+id/tvTripTitle" style="@style/AppTitle"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Paris, France" />
+    android:fillViewport="true">
 
     <LinearLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@drawable/bg_card"
-        android:padding="20dp">
+        android:paddingHorizontal="24dp"
+        android:paddingTop="40dp"
+        android:paddingBottom="28dp">
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Remaining" android:textSize="12sp" android:textColor="@color/gray" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="CAD" android:textSize="12sp" android:textColor="@color/gray" />
-        <TextView android:id="@+id/tvRemaining"
+        <TextView android:id="@+id/tvTripTitle" style="@style/AppTitle"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="12dp" android:layout_marginBottom="8dp"
-            android:text="$580" android:textSize="32sp" android:textStyle="bold"
-            android:textColor="@color/navy" />
+            android:text="Paris, France" />
+
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="20dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Remaining" android:textSize="12sp" android:textColor="@color/gray" />
+            <TextView android:id="@+id/tvTripCurrency" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="CAD" android:textSize="12sp" android:textColor="@color/gray" />
+            <TextView android:id="@+id/tvRemaining"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp" android:layout_marginBottom="8dp"
+                android:text="$580" android:textSize="32sp" android:textStyle="bold"
+                android:textColor="@color/navy" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:paddingHorizontal="14dp" android:paddingVertical="6dp"
+            android:showDividers="middle"
+            android:divider="@drawable/divider">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="10dp" android:gravity="center_vertical">
+                <TextView style="@style/RowLabel" android:text="Accommodation" />
+                <TextView android:id="@+id/pillAccommodation" style="@style/PillGreen" android:text="CAD 70 left" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="10dp" android:gravity="center_vertical">
+                <TextView style="@style/RowLabel" android:text="Food" />
+                <TextView android:id="@+id/pillFood" style="@style/PillGreen" android:text="CAD 40 left" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="10dp" android:gravity="center_vertical">
+                <TextView style="@style/RowLabel" android:text="Transport" />
+                <TextView android:id="@+id/pillTransport" style="@style/PillGreen" android:text="CAD 140 left" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="10dp" android:gravity="center_vertical">
+                <TextView style="@style/RowLabel" android:text="Activities" />
+                <TextView android:id="@+id/pillActivities" style="@style/PillGreen" android:text="CAD 230 left" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="10dp" android:gravity="center_vertical">
+                <TextView style="@style/RowLabel" android:text="Other" />
+                <TextView android:id="@+id/pillOther" style="@style/PillGreen" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnAddExpense" style="@style/PrimaryButton"
+            android:layout_marginTop="12dp" android:text="Add expense" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="8dp"
+            android:text="Expense history"
+            android:textColor="@color/navy"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView android:id="@+id/tvNoExpenses"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="14dp"
+            android:text="No expenses recorded yet. Add an expense to see it here."
+            android:textColor="@color/gray" android:textSize="13sp" />
+
+        <LinearLayout android:id="@+id/expenseList"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <Button android:id="@+id/btnFinish" style="@style/SecondaryButton"
+            android:layout_marginTop="12dp"
+            android:text="Finish trip" />
     </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:orientation="vertical"
-        android:background="@drawable/bg_card"
-        android:paddingHorizontal="14dp" android:paddingVertical="6dp"
-        android:showDividers="middle"
-        android:divider="@drawable/divider">
-
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:paddingVertical="10dp" android:gravity="center_vertical">
-            <TextView style="@style/RowLabel" android:text="Accommodation" />
-            <TextView android:id="@+id/pillAccommodation" style="@style/PillGreen" android:text="CAD 70 left" />
-        </LinearLayout>
-
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:paddingVertical="10dp" android:gravity="center_vertical">
-            <TextView style="@style/RowLabel" android:text="Food" />
-            <TextView android:id="@+id/pillFood" style="@style/PillRed" android:text="CAD 40 over" />
-        </LinearLayout>
-
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:paddingVertical="10dp" android:gravity="center_vertical">
-            <TextView style="@style/RowLabel" android:text="Transport" />
-            <TextView android:id="@+id/pillTransport" style="@style/PillGreen" android:text="CAD 140 left" />
-        </LinearLayout>
-
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:paddingVertical="10dp" android:gravity="center_vertical">
-            <TextView style="@style/RowLabel" android:text="Activities" />
-            <TextView android:id="@+id/pillActivities" style="@style/PillGreen" android:text="CAD 230 left" />
-        </LinearLayout>
-
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:paddingVertical="10dp" android:gravity="center_vertical">
-            <TextView style="@style/RowLabel" android:text="Other" />
-            <TextView android:id="@+id/pillOther" style="@style/PillGreen" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <Button android:id="@+id/btnAddExpense" style="@style/PrimaryButton"
-        android:layout_marginTop="12dp" android:text="Add expense" />
-</LinearLayout>
+</ScrollView>
